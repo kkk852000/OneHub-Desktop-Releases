@@ -4,6 +4,8 @@
 > Platform / 平台：Windows 10 / 11 x64  
 > Release / 发布：https://github.com/kkk852000/OneHub-Desktop-Releases/releases
 
+![OneHub Desktop workspace](docs/workspace-zh.png)
+
 ---
 
 ## 中文
