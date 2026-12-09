@@ -28,6 +28,12 @@ OneHub Desktop 是一款面向个人与小团队的 AI 桌面工作台。左侧�
 
 Release 资产只提供安装包与 SHA256 校验文件，不附加源代码压缩包。
 
+### 安装包选择
+
+- **标准版** `ONEHUB-Setup-7.21.26.exe`：升级安装保留本机数据，适合已有用户。
+- **全新状态版** `ONEHUB-Setup-7.21.26-clean.exe`：首次启动会把已有的 `%APPDATA%\onehub-workbench` 改名备份，然后以空状态启动；适合新用户、演示或交付测试，不建议日常升级使用。
+
+两个安装包的 SHA256 见 Release 资产中的 `SHA256.txt` 与 `SHA256-clean.txt`。
 ### 主要功能
 
 - **截图便签**：`Alt+Q` 框选屏幕区域，立即生成画布便签。
@@ -84,6 +90,12 @@ Work vs. non-work is classified semantically. Explicit local file or command ope
 
 Release assets contain the installer and a SHA256 checksum only; no source archive is attached.
 
+### Installer Options
+
+- **Standard** `ONEHUB-Setup-7.21.26.exe`: upgrades preserve local data; intended for existing users.
+- **Clean** `ONEHUB-Setup-7.21.26-clean.exe`: on first launch it renames the existing `%APPDATA%\onehub-workbench` to a timestamped backup and starts empty. Intended for new users, demos, or clean test delivery, not routine upgrades.
+
+Checksums for both installers are in the Release assets (`SHA256.txt` and `SHA256-clean.txt`).
 ### Highlights
 
 - **Capture notes**: press `Alt+Q`, select a screen region, and get a canvas note immediately.
