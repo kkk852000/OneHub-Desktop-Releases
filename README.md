@@ -1,6 +1,6 @@
 # OneHub Desktop · ONEHUB 个人工作台
 
-> Version / 版本：**7.21.26**  
+> Version / 版本：**7.22.0**  
 > Platform / 平台：Windows 10 / 11 x64  
 > Release / 发布：https://github.com/kkk852000/OneHub-Desktop-Releases/releases
 
@@ -24,18 +24,24 @@ OneHub Desktop 是一款面向个人与小团队的 AI 桌面工作台。左侧�
 ### 下载与安装
 
 1. 打开 [Releases](https://github.com/kkk852000/OneHub-Desktop-Releases/releases) 页面。
-2. 下载 `ONEHUB-Setup-7.21.26.exe`。
+2. 下载 `ONEHUB-Setup-7.22.0.exe`。
 3. 双击安装，按提示完成；默认安装到当前用户，无需管理员权限。
 4. 首次启动可登录 OneHub 账号，也可以跳过登录、仅本地使用。
 
-Release 资产只提供安装包与 SHA256 校验文件，不附加源代码压缩包。
+Release 资产提供安装包、安装与升级说明与 SHA256 校验文件；不附加源代码压缩包（源码在 OneHub-Desktop 仓库与交付包）。
 
-### 安装包选择
+### 本版安装包与升级
 
-- **标准版** `ONEHUB-Setup-7.21.26.exe`：升级安装保留本机数据，适合已有用户。
-- **全新状态版** `ONEHUB-Setup-7.21.26-clean.exe`：首次启动会把已有的 `%APPDATA%\onehub-workbench` 改名备份，然后以空状态启动；适合新用户、演示或交付测试，不建议日常升级使用。
+- `ONEHUB-Setup-7.22.0.exe`：覆盖升级安装，安装器不会清空本机数据；升级前建议退出 OneHub 并备份 `%APPDATA%\onehub-workbench`。本版未提供 clean 全新状态版。
+- 安装与升级步骤见 Release 资产 `ONEHUB-安装与升级说明-7.22.0.txt`；SHA256 见 `SHA256.txt`。
 
-两个安装包的 SHA256 见 Release 资产中的 `SHA256.txt` 与 `SHA256-clean.txt`。
+### 7.22.0 界面改版
+
+- 全新界面：暖灰纸面 + 墨色 + 克制鸢尾紫；58px 顶栏、项目下拉、45/55 画布/对话、画布左下工具坞与右下视图坞、欢迎索引卡、两行输入卡片、三列状态栏。
+- 功能板块全部保留：项目全部操作、搜索、快捷操作、任务/同步/文件/API、AI 团队与历史（覆盖式抽屉）、画布全部工具与菜单、附便签/上传/生图/导出文档/本地模式、Word/PPT 导出、工作流、命令面板与全部弹窗；旧数据格式不变。
+- 修复旧版导出/停止等按钮的 hidden 显示问题；侧栏不再挤压画布；窗口缩放保持画布/对话比例。
+- 详细对照见 [`docs/RELEASE_NOTES_7.22.0.md`](docs/RELEASE_NOTES_7.22.0.md)。
+
 ### 主要功能
 
 - **截图便签**：`Alt+Q` 框选屏幕区域，立即生成画布便签。
@@ -86,18 +92,24 @@ Work vs. non-work is classified semantically. Explicit local file or command ope
 ### Download & Install
 
 1. Open the [Releases](https://github.com/kkk852000/OneHub-Desktop-Releases/releases) page.
-2. Download `ONEHUB-Setup-7.21.26.exe`.
+2. Download `ONEHUB-Setup-7.22.0.exe`.
 3. Run the installer and follow the prompts. It installs per-user by default; no administrator rights required.
 4. On first launch, sign in to OneHub or skip sign-in and use the app locally.
 
-Release assets contain the installer and a SHA256 checksum only; no source archive is attached.
+Release assets contain the installer, install/upgrade notes, and a SHA256 checksum; no source archive is attached (the source lives in the OneHub-Desktop repository and delivery package).
 
-### Installer Options
+### Installer & Upgrade
 
-- **Standard** `ONEHUB-Setup-7.21.26.exe`: upgrades preserve local data; intended for existing users.
-- **Clean** `ONEHUB-Setup-7.21.26-clean.exe`: on first launch it renames the existing `%APPDATA%\onehub-workbench` to a timestamped backup and starts empty. Intended for new users, demos, or clean test delivery, not routine upgrades.
+- `ONEHUB-Setup-7.22.0.exe`: over-the-top upgrade that preserves local data; quit OneHub and back up `%APPDATA%\onehub-workbench` before upgrading. No clean-profile build is provided in this release.
+- Install/upgrade steps are in the release asset `ONEHUB-安装与升级说明-7.22.0.txt`; the SHA256 is in `SHA256.txt`.
 
-Checksums for both installers are in the Release assets (`SHA256.txt` and `SHA256-clean.txt`).
+### 7.22.0 UI Redesign
+
+- New UI: warm paper + ink + restrained iris purple; 58px topbar, project dropdown, 45/55 canvas/chat split, bottom-left tool dock and bottom-right view dock, welcome index cards, two-row composer, three-column status bar.
+- Every functional panel is preserved: project actions, search, quick actions, tasks/sync/files/API, AI team and history (as overlay drawers), all canvas tools and menus, attach-note/upload/image/export-doc/local mode, Word/PPT export, workflow board, command palette, and all modals; data formats are unchanged.
+- Fixed `[hidden]` visibility for export/stop controls; side panels no longer squeeze the canvas; window resizing keeps the canvas/chat ratio.
+- See [`docs/RELEASE_NOTES_7.22.0.md`](docs/RELEASE_NOTES_7.22.0.md) for the full mapping.
+
 ### Highlights
 
 - **Capture notes**: press `Alt+Q`, select a screen region, and get a canvas note immediately.
