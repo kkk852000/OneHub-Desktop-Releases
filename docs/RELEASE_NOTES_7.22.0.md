@@ -31,6 +31,7 @@ SHA256：`1AD72BD68DC722936CFD7F7F57CF6DC037A53D6DE607875ED923E75F50B86DC8`
 
 ## 链接
 
+- Release 资产：`ONEHUB-Setup-7.22.0.exe`、`ONEHUB-Install-Upgrade-Notes-7.22.0.txt`（中文安装与升级说明）、`SHA256.txt`
 - 官网产品页：https://hzcy-api.com/product.html
 - 官网下载：https://hzcy-api.com/downloads/ONEHUB-Setup-7.22.0.exe
 - 官网安装与升级说明：https://hzcy-api.com/downloads/ONEHUB-安装与升级说明-7.22.0.txt

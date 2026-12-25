@@ -33,7 +33,7 @@ Release 资产提供安装包、安装与升级说明与 SHA256 校验文件；�
 ### 本版安装包与升级
 
 - `ONEHUB-Setup-7.22.0.exe`：覆盖升级安装，安装器不会清空本机数据；升级前建议退出 OneHub 并备份 `%APPDATA%\onehub-workbench`。本版未提供 clean 全新状态版。
-- 安装与升级步骤见 Release 资产 `ONEHUB-安装与升级说明-7.22.0.txt`；SHA256 见 `SHA256.txt`。
+- 安装与升级步骤见 Release 资产 `ONEHUB-Install-Upgrade-Notes-7.22.0.txt`（中文）；SHA256 见 `SHA256.txt`。
 
 ### 7.22.0 界面改版
 
@@ -101,7 +101,7 @@ Release assets contain the installer, install/upgrade notes, and a SHA256 checks
 ### Installer & Upgrade
 
 - `ONEHUB-Setup-7.22.0.exe`: over-the-top upgrade that preserves local data; quit OneHub and back up `%APPDATA%\onehub-workbench` before upgrading. No clean-profile build is provided in this release.
-- Install/upgrade steps are in the release asset `ONEHUB-安装与升级说明-7.22.0.txt`; the SHA256 is in `SHA256.txt`.
+- Install/upgrade steps are in the release asset `ONEHUB-Install-Upgrade-Notes-7.22.0.txt` (Chinese); the SHA256 is in `SHA256.txt`.
 
 ### 7.22.0 UI Redesign
 
