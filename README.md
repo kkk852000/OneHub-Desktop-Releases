@@ -1,6 +1,6 @@
 # OneHub Desktop · ONEHUB 个人工作台
 
-> Version / 版本：**7.22.0**  
+> Version / 版本：**7.22.1**  
 > Platform / 平台：Windows 10 / 11 x64  
 > Release / 发布：https://github.com/kkk852000/OneHub-Desktop-Releases/releases
 
@@ -24,7 +24,7 @@ OneHub Desktop 是一款面向个人与小团队的 AI 桌面工作台。左侧�
 ### 下载与安装
 
 1. 打开 [Releases](https://github.com/kkk852000/OneHub-Desktop-Releases/releases) 页面。
-2. 下载 `ONEHUB-Setup-7.22.0.exe`。
+2. 下载 `ONEHUB-Setup-7.22.1.exe`。
 3. 双击安装，按提示完成；默认安装到当前用户，无需管理员权限。
 4. 首次启动可登录 OneHub 账号，也可以跳过登录、仅本地使用。
 
@@ -32,10 +32,20 @@ Release 资产提供安装包、安装与升级说明与 SHA256 校验文件；�
 
 ### 本版安装包与升级
 
-- `ONEHUB-Setup-7.22.0.exe`：覆盖升级安装，安装器不会清空本机数据；升级前建议退出 OneHub 并备份 `%APPDATA%\onehub-workbench`。本版未提供 clean 全新状态版。
-- 安装与升级步骤见 Release 资产 `ONEHUB-Install-Upgrade-Notes-7.22.0.txt`（中文）；SHA256 见 `SHA256.txt`。
+- `ONEHUB-Setup-7.22.1.exe`：覆盖升级安装，安装器不会清空本机数据；升级前建议退出 OneHub 并备份 `%APPDATA%\onehub-workbench`。本版未提供 clean 全新状态版。
+- 安装与升级步骤见 Release 资产 `ONEHUB-Install-Upgrade-Notes-7.22.1.txt`（中文）；SHA256 见 `SHA256.txt`。
 
-### 7.22.0 界面改版
+### 7.22.1 画布便签与连线改版
+
+- 画布便签：16px 圆角、低饱和布兰迪粉彩纸卡 + 同色系淡描边 + 极轻投影，去掉旧左侧色脊；首行 16px 加粗标题 + 右上角来源标签胶囊（普通/AI/部门简称；窄卡片自动隐藏标签）；正文宽松行距。
+- 连线：全部改为三次贝塞尔光滑曲线（当前画布 28/28 条曲线、0 条直角），自动避让卡片 12px；默认 `#9A8FC4`、1.8px 圆头；小号圆角箭头、纸色标签胶囊；选中/悬浮/双击改标签/删除/自定义色/虚线/无箭头保留。
+- 修复 140px 窄卡片悬浮工具条；自动测高与布局估算同步。
+- 7.22.0 界面与全部功能板块保留；数据格式与持久化字段未改。
+- 详细见 [`docs/RELEASE_NOTES_7.22.1.md`](docs/RELEASE_NOTES_7.22.1.md)。
+
+![7.22.1 canvas notes and curves](docs/7221-canvas-detail.jpg)
+
+### 7.22.0 界面改版（延续）
 
 - 全新界面：暖灰纸面 + 墨色 + 克制鸢尾紫；58px 顶栏、项目下拉、45/55 画布/对话、画布左下工具坞与右下视图坞、欢迎索引卡、两行输入卡片、三列状态栏。
 - 功能板块全部保留：项目全部操作、搜索、快捷操作、任务/同步/文件/API、AI 团队与历史（覆盖式抽屉）、画布全部工具与菜单、附便签/上传/生图/导出文档/本地模式、Word/PPT 导出、工作流、命令面板与全部弹窗；旧数据格式不变。
@@ -92,7 +102,7 @@ Work vs. non-work is classified semantically. Explicit local file or command ope
 ### Download & Install
 
 1. Open the [Releases](https://github.com/kkk852000/OneHub-Desktop-Releases/releases) page.
-2. Download `ONEHUB-Setup-7.22.0.exe`.
+2. Download `ONEHUB-Setup-7.22.1.exe`.
 3. Run the installer and follow the prompts. It installs per-user by default; no administrator rights required.
 4. On first launch, sign in to OneHub or skip sign-in and use the app locally.
 
@@ -100,10 +110,20 @@ Release assets contain the installer, install/upgrade notes, and a SHA256 checks
 
 ### Installer & Upgrade
 
-- `ONEHUB-Setup-7.22.0.exe`: over-the-top upgrade that preserves local data; quit OneHub and back up `%APPDATA%\onehub-workbench` before upgrading. No clean-profile build is provided in this release.
-- Install/upgrade steps are in the release asset `ONEHUB-Install-Upgrade-Notes-7.22.0.txt` (Chinese); the SHA256 is in `SHA256.txt`.
+- `ONEHUB-Setup-7.22.1.exe`: over-the-top upgrade that preserves local data; quit OneHub and back up `%APPDATA%\onehub-workbench` before upgrading. No clean-profile build is provided in this release.
+- Install/upgrade steps are in the release asset `ONEHUB-Install-Upgrade-Notes-7.22.1.txt` (Chinese); the SHA256 is in `SHA256.txt`.
 
-### 7.22.0 UI Redesign
+### 7.22.1 Canvas Notes & Curves
+
+- Canvas notes: 16px radius, muted Morandi pastel paper cards with matching soft borders and a light shadow; no left color spine; 16px bold title row + source tag pill (normal / AI / department short name; hidden on narrow cards); relaxed body text.
+- Edges: all cubic Bezier curves (28/28 curves, 0 right-angle polylines on the current canvas) with 12px card avoidance; `#9A8FC4`, 1.8px round caps; small rounded arrowheads and paper pill labels; selection, hover, double-click label edit, delete, custom color, dashed and no-arrow styles kept.
+- Fixed the 140px narrow-card floating toolbar; auto-height and layout estimation synced.
+- All 7.22.0 UI and functional panels retained; data formats and persistence fields unchanged.
+- Details: [`docs/RELEASE_NOTES_7.22.1.md`](docs/RELEASE_NOTES_7.22.1.md).
+
+![7.22.1 canvas notes and curves](docs/7221-canvas-detail.jpg)
+
+### 7.22.0 UI Redesign (retained)
 
 - New UI: warm paper + ink + restrained iris purple; 58px topbar, project dropdown, 45/55 canvas/chat split, bottom-left tool dock and bottom-right view dock, welcome index cards, two-row composer, three-column status bar.
 - Every functional panel is preserved: project actions, search, quick actions, tasks/sync/files/API, AI team and history (as overlay drawers), all canvas tools and menus, attach-note/upload/image/export-doc/local mode, Word/PPT export, workflow board, command palette, and all modals; data formats are unchanged.
