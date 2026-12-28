@@ -1,6 +1,6 @@
 # OneHub Desktop · ONEHUB 个人工作台
 
-> Version / 版本：**7.22.1**  
+> Version / 版本：**7.22.2**  
 > Platform / 平台：Windows 10 / 11 x64  
 > Release / 发布：https://github.com/kkk852000/OneHub-Desktop-Releases/releases
 
@@ -24,7 +24,7 @@ OneHub Desktop 是一款面向个人与小团队的 AI 桌面工作台。左侧�
 ### 下载与安装
 
 1. 打开 [Releases](https://github.com/kkk852000/OneHub-Desktop-Releases/releases) 页面。
-2. 下载 `ONEHUB-Setup-7.22.1.exe`。
+2. 下载 `ONEHUB-Setup-7.22.2.exe`。
 3. 双击安装，按提示完成；默认安装到当前用户，无需管理员权限。
 4. 首次启动可登录 OneHub 账号，也可以跳过登录、仅本地使用。
 
@@ -32,10 +32,18 @@ Release 资产提供安装包、安装与升级说明与 SHA256 校验文件；�
 
 ### 本版安装包与升级
 
-- `ONEHUB-Setup-7.22.1.exe`：覆盖升级安装，安装器不会清空本机数据；升级前建议退出 OneHub 并备份 `%APPDATA%\onehub-workbench`。本版未提供 clean 全新状态版。
-- 安装与升级步骤见 Release 资产 `ONEHUB-Install-Upgrade-Notes-7.22.1.txt`（中文）；SHA256 见 `SHA256.txt`。
+- `ONEHUB-Setup-7.22.2.exe`：覆盖升级安装，安装器不会清空本机数据；升级前建议退出 OneHub 并备份 `%APPDATA%\onehub-workbench`。本版未提供 clean 全新状态版。
+- 安装与升级步骤见 Release 资产 `ONEHUB-Install-Upgrade-Notes-7.22.2.txt`（中文）；SHA256 见 `SHA256.txt`。
 
-### 7.22.1 画布便签与连线改版
+### 7.22.2 Windows PowerShell 命令预检与 CLIXML 解码
+
+- 修复 Windows 上模型输出 Linux/macOS 命令（如 `ls -la ~/Library/Application Support/OneHub 2>/dev/null`）时，PowerShell 把 `/dev/null` 当路径报错、stderr 被序列化为 CLIXML 原文并显示成助手回复的问题。
+- `shell_run` 增加 PowerShell 命令预检：`/dev/null` 重定向自动改写为 `$null`；`ls -la`、`~/Library/Application Support`、`~/.config`、`&&`、`grep`、`rm -rf`、`cp -r`、`mkdir -p`、`touch` 等 Linux/macOS 语法在执行前拦截并返回可读的 PowerShell 改写提示。
+- PowerShell 的 CLIXML 报错（`#< CLIXML` / `<Objs …>`）解码为可读报错并丢弃 progress 进度记录；工具结果、Agent 结果、错误提示与写入历史前统一兜底，不再展示大段 XML。
+- 聊天与 Agent 系统提示、`shell_run` 工具描述明确 Windows PowerShell 5.1 环境；7.22.1 画布样式、7.22.0 界面与全部功能板块保留，数据格式与持久化字段未改。
+- 详细见 [`docs/RELEASE_NOTES_7.22.2.md`](docs/RELEASE_NOTES_7.22.2.md)。
+
+### 7.22.1 画布便签与连线改版（延续）
 
 - 画布便签：16px 圆角、低饱和布兰迪粉彩纸卡 + 同色系淡描边 + 极轻投影，去掉旧左侧色脊；首行 16px 加粗标题 + 右上角来源标签胶囊（普通/AI/部门简称；窄卡片自动隐藏标签）；正文宽松行距。
 - 连线：全部改为三次贝塞尔光滑曲线（当前画布 28/28 条曲线、0 条直角），自动避让卡片 12px；默认 `#9A8FC4`、1.8px 圆头；小号圆角箭头、纸色标签胶囊；选中/悬浮/双击改标签/删除/自定义色/虚线/无箭头保留。
@@ -102,7 +110,7 @@ Work vs. non-work is classified semantically. Explicit local file or command ope
 ### Download & Install
 
 1. Open the [Releases](https://github.com/kkk852000/OneHub-Desktop-Releases/releases) page.
-2. Download `ONEHUB-Setup-7.22.1.exe`.
+2. Download `ONEHUB-Setup-7.22.2.exe`.
 3. Run the installer and follow the prompts. It installs per-user by default; no administrator rights required.
 4. On first launch, sign in to OneHub or skip sign-in and use the app locally.
 
@@ -110,10 +118,18 @@ Release assets contain the installer, install/upgrade notes, and a SHA256 checks
 
 ### Installer & Upgrade
 
-- `ONEHUB-Setup-7.22.1.exe`: over-the-top upgrade that preserves local data; quit OneHub and back up `%APPDATA%\onehub-workbench` before upgrading. No clean-profile build is provided in this release.
-- Install/upgrade steps are in the release asset `ONEHUB-Install-Upgrade-Notes-7.22.1.txt` (Chinese); the SHA256 is in `SHA256.txt`.
+- `ONEHUB-Setup-7.22.2.exe`: over-the-top upgrade that preserves local data; quit OneHub and back up `%APPDATA%\onehub-workbench` before upgrading. No clean-profile build is provided in this release.
+- Install/upgrade steps are in the release asset `ONEHUB-Install-Upgrade-Notes-7.22.2.txt` (Chinese); the SHA256 is in `SHA256.txt`.
 
-### 7.22.1 Canvas Notes & Curves
+### 7.22.2 Windows PowerShell Command Guard & CLIXML Decoding
+
+- Fixes Windows replies that displayed raw PowerShell CLIXML errors when the model emitted Linux/macOS style commands (e.g. `ls -la ~/Library/Application Support/OneHub 2>/dev/null`): PowerShell treated `/dev/null` as a path, failed, and serialized stderr to CLIXML, which was previously shown verbatim as the assistant reply.
+- `shell_run` now preflights commands: `/dev/null` redirections are rewritten to `$null`; Unix/macOS syntax such as `ls -la`, `~/Library/Application Support`, `~/.config`, `&&`, `grep`, `rm -rf`, `cp -r`, `mkdir -p`, `touch` is blocked before execution with readable PowerShell guidance.
+- PowerShell CLIXML error records (`#< CLIXML` / `<Objs …>`) are decoded into readable text while progress records are dropped; raw XML is stripped before tool results, Agent output, errors and history persistence.
+- Chat/Agent system prompts and the `shell_run` tool description now state the Windows PowerShell 5.1 environment; all 7.22.1 canvas styling, 7.22.0 UI and functional panels remain, with data formats and persistence fields unchanged.
+- Details: [`docs/RELEASE_NOTES_7.22.2.md`](docs/RELEASE_NOTES_7.22.2.md).
+
+### 7.22.1 Canvas Notes & Curves (retained)
 
 - Canvas notes: 16px radius, muted Morandi pastel paper cards with matching soft borders and a light shadow; no left color spine; 16px bold title row + source tag pill (normal / AI / department short name; hidden on narrow cards); relaxed body text.
 - Edges: all cubic Bezier curves (28/28 curves, 0 right-angle polylines on the current canvas) with 12px card avoidance; `#9A8FC4`, 1.8px round caps; small rounded arrowheads and paper pill labels; selection, hover, double-click label edit, delete, custom color, dashed and no-arrow styles kept.
